@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: distributed-url-shortener
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/urlshortener}
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: url-shortener-analytics
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+app:
+  api:
+    version-prefix: /api/v1
+  cache:
+    url-ttl-seconds: ${URL_CACHE_TTL:3600}
+  rate-limit:
+    capacity: ${RATE_LIMIT_CAPACITY:100}
+    refill-per-second: ${RATE_LIMIT_REFILL:10}
+  id-generation:
+    virtual-nodes: 8
+    logical-shards: 16
+  kafka:
+    topics:
+      clicks: url-clicks
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

@@ -1,0 +1,11 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+*.log
+.env
+*.local.yml
